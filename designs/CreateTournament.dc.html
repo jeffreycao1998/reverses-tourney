@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create a tournament</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0c0c10}
+a{color:#c6ff3d}a:hover{color:#fff}
+input,select{font:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; color: #f2f2f5; background: #0c0c10; min-height: 100%">
+  <nav style="border-bottom: 1px solid #2a2a36; padding: 14px 24px">
+    <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+      <span style="font-family: Anton, sans-serif; font-size: 24px; text-transform: uppercase">Reverses<span style="color: #c6ff3d">HQ</span></span>
+      <div style="display: flex; gap: 18px; align-items: center; font-size: 15px"><a href="Dashboard.dc.html" style="color: #b9b9c6; text-decoration: none">My tournaments</a><span style="width: 34px; height: 34px; border-radius: 50%; background: #2a2a36; display: grid; place-items: center; font-weight: 700">JD</span></div>
+    </div>
+  </nav>
+
+  <div style="max-width: 1180px; margin: 0 auto; padding: 40px 24px 72px">
+    <h1 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 64px; text-transform: uppercase">New tournament</h1>
+    <p style="margin: 6px 0 32px; color: #b9b9c6">Fill this in, publish, and share the link. You can edit everything later.</p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+      <form style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+
+        <section style="background: #111118; border: 1px solid #2a2a36; padding: 26px; display: flex; flex-direction: column; gap: 16px">
+          <h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 26px; text-transform: uppercase"><span style="color: #c6ff3d">01</span> Basics</h2>
+          <label style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8a99">Tournament name<input type="text" value="Reverses Showdown" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 13px; background: #0c0c10; border: 1px solid #34343f; color: #fff; text-transform: none; letter-spacing: 0"></label>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+            <label style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8a99">Venue<input type="text" placeholder="Gym or club name" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 13px; background: #0c0c10; border: 1px solid #34343f; color: #fff"></label>
+            <label style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8a99">Entry fee per pair<input type="text" placeholder="$40, or leave blank" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 13px; background: #0c0c10; border: 1px solid #34343f; color: #fff"></label>
+          </div>
+        </section>
+
+        <section style="background: #111118; border: 1px solid #2a2a36; padding: 26px; display: flex; flex-direction: column; gap: 16px">
+          <h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 26px; text-transform: uppercase"><span style="color: #c6ff3d">02</span> Date &amp; time</h2>
+          <label style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8a99">Date<input type="date" value="2027-01-16" style="display: block; width: 260px; max-width: 100%; box-sizing: border-box; margin-top: 6px; padding: 13px; background: #0c0c10; border: 1px solid #34343f; color: #fff; color-scheme: dark"></label>
+          <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8a99">Start time</div>
+          <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+            <sc-for list="{{times}}" as="t" hint-placeholder-count="12">
+              <button type="button" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+            </sc-for>
+          </div>
+          <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8a99">How long</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{lengths}}" as="l" hint-placeholder-count="4">
+              <button type="button" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
+            </sc-for>
+          </div>
+          <div style="font-size: 14px; color: #b9b9c6">Times shown in Mountain Time (Edmonton)</div>
+        </section>
+
+        <section style="background: #111118; border: 1px solid #2a2a36; padding: 26px; display: flex; flex-direction: column; gap: 18px">
+          <h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 26px; text-transform: uppercase"><span style="color: #c6ff3d">03</span> Format</h2>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+            <sc-for list="{{steppers}}" as="s" hint-placeholder-count="4">
+              <div>
+                <div style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8a99; margin-bottom: 6px">{{s.label}}</div>
+                <div style="display: flex; align-items: center; border: 1px solid #34343f; background: #0c0c10; width: fit-content">
+                  <button type="button" aria-label="Decrease" onClick="{{s.dec}}" style="width: 48px; height: 48px; background: transparent; border: 0; color: #c6ff3d; font-size: 22px; cursor: pointer">−</button>
+                  <span style="min-width: 96px; text-align: center; font-weight: 700; font-size: 18px">{{s.value}}</span>
+                  <button type="button" aria-label="Increase" onClick="{{s.inc}}" style="width: 48px; height: 48px; background: transparent; border: 0; color: #c6ff3d; font-size: 22px; cursor: pointer">+</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <label style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8a99">Sign-up unit
+            <select style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 13px; background: #0c0c10; border: 1px solid #34343f; color: #fff; text-transform: none; letter-spacing: 0">
+              <option>Pairs: 1 guy + 1 girl</option><option>Individuals</option><option>Full teams of 6</option>
+            </select>
+          </label>
+          <label style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8a99">Teams
+            <select style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 13px; background: #0c0c10; border: 1px solid #34343f; color: #fff; text-transform: none; letter-spacing: 0">
+              <option>Mixer: new teams every round</option><option>Fixed teams with standings</option>
+            </select>
+          </label>
+        </section>
+
+        <section style="background: #111118; border: 1px solid #2a2a36; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+          <h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 26px; text-transform: uppercase"><span style="color: #c6ff3d">04</span> Registration</h2>
+          <label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #c6ff3d">Start a waitlist when full</label>
+          <label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox" checked style="width: 20px; height: 20px; accent-color: #c6ff3d">Email players a confirmation and a reminder the day before</label>
+          <label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #c6ff3d">Ask for phone numbers</label>
+          <label style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8a99">Who can find it
+            <select style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 13px; background: #0c0c10; border: 1px solid #34343f; color: #fff; text-transform: none; letter-spacing: 0">
+              <option>Anyone with the link (unlisted)</option><option>Listed publicly</option>
+            </select>
+          </label>
+        </section>
+      </form>
+
+      <aside style="flex: 1 1 320px; border: 2px solid #c6ff3d; background: #111118; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #c6ff3d; font-weight: 700">Your tournament</div>
+        <div style="font-family: Anton, sans-serif; font-size: 34px; line-height: 1.05; text-transform: uppercase">{{whenLine}}</div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <div style="background: #0c0c10; padding: 14px"><div style="font-family: Anton, sans-serif; font-size: 36px; color: #c6ff3d">{{rounds}}</div><div style="font-size: 13px; color: #b9b9c6">rounds</div></div>
+          <div style="background: #0c0c10; padding: 14px"><div style="font-family: Anton, sans-serif; font-size: 36px">{{onCourt}}</div><div style="font-size: 13px; color: #b9b9c6">on court at once</div></div>
+          <div style="background: #0c0c10; padding: 14px"><div style="font-family: Anton, sans-serif; font-size: 36px">{{players}}</div><div style="font-size: 13px; color: #b9b9c6">players max</div></div>
+          <div style="background: #0c0c10; padding: 14px"><div style="font-family: Anton, sans-serif; font-size: 36px">{{sitting}}</div><div style="font-size: 13px; color: #b9b9c6">sit out each round</div></div>
+        </div>
+        <p style="margin: 0; line-height: 1.5; color: #d6d6de">{{fairLine}}</p>
+        <sc-if value="{{warn}}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; padding: 12px; background: #2a1d0b; color: #ffcf70; line-height: 1.45">{{warnText}}</p>
+        </sc-if>
+        <a href="Dashboard.dc.html" style="display: block; text-align: center; margin-top: 6px; background: #c6ff3d; color: #0c0c10; text-decoration: none; padding: 16px; font-family: Anton, sans-serif; font-size: 22px; text-transform: uppercase; letter-spacing: 0.06em">Publish tournament</a>
+        <button type="button" style="min-height: 48px; background: transparent; border: 1px solid #34343f; color: #f2f2f5; font: inherit; cursor: pointer">Save as draft</button>
+      </aside>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { start: 18 * 60, hours: 4, courts: 2, match: 40, gap: 5, pairs: 15 }; }
+  fmt(min) { const h = Math.floor(min / 60) % 24, m = min % 60; const ap = h >= 12 ? 'PM' : 'AM'; const hh = h % 12 || 12; return hh + (m ? ':' + String(m).padStart(2, '0') : '') + ' ' + ap; }
+  pill(on) { return 'min-height: 46px; padding: 10px 14px; font: inherit; font-weight: 700; cursor: pointer; border: 1px solid ' + (on ? '#c6ff3d' : '#34343f') + '; background: ' + (on ? '#c6ff3d' : '#0c0c10') + '; color: ' + (on ? '#0c0c10' : '#f2f2f5'); }
+  renderVals() {
+    const s = this.state;
+    const times = [];
+    for (let t = 9 * 60; t <= 20 * 60; t += 60) times.push({ label: this.fmt(t), style: this.pill(s.start === t), pick: () => this.setState({ start: t }) });
+    const lengths = [2, 3, 4, 5, 6].map((h) => ({ label: h + ' hours', style: this.pill(s.hours === h), pick: () => this.setState({ hours: h }) }));
+    const clamp = (k, v, lo, hi) => this.setState({ [k]: Math.max(lo, Math.min(hi, v)) });
+    const steppers = [
+      { label: 'Courts', value: s.courts, dec: () => clamp('courts', s.courts - 1, 1, 6), inc: () => clamp('courts', s.courts + 1, 1, 6) },
+      { label: 'Max pairs', value: s.pairs + ' pairs', dec: () => clamp('pairs', s.pairs - 1, 2, 60), inc: () => clamp('pairs', s.pairs + 1, 2, 60) },
+      { label: 'Match length', value: s.match + ' min', dec: () => clamp('match', s.match - 5, 10, 90), inc: () => clamp('match', s.match + 5, 10, 90) },
+      { label: 'Changeover', value: s.gap + ' min', dec: () => clamp('gap', s.gap - 1, 0, 20), inc: () => clamp('gap', s.gap + 1, 0, 20) }
+    ];
+    const rounds = Math.max(1, Math.floor((s.hours * 60 + s.gap) / (s.match + s.gap)));
+    const players = s.pairs * 2, onCourt = Math.min(players, s.courts * 12), sitting = Math.max(0, players - onCourt);
+    const totalSpots = rounds * onCourt / 2, per = totalSpots / s.pairs;
+    const lo = Math.floor(per), hi = Math.ceil(per);
+    const fairLine = 'Each pair plays ' + (lo === hi ? lo : lo + '–' + hi) + ' of ' + rounds + ' rounds. Play ends around ' + this.fmt(s.start + rounds * (s.match + s.gap) - s.gap) + '.';
+    const warn = players < s.courts * 12 || s.start + s.hours * 60 > 24 * 60;
+    const warnText = players < s.courts * 12 ? 'Not enough players to fill ' + s.courts + ' courts of 6v6. You need ' + (s.courts * 6) + ' pairs, or use fewer courts.' : 'This runs past midnight.';
+    return { times, lengths, steppers, rounds, onCourt, players, sitting, fairLine, warn, warnText,
+      whenLine: 'Sat, Jan 16 · ' + this.fmt(s.start) + ' – ' + this.fmt(s.start + s.hours * 60) };
+  }
+}
+</script>
+</body>
+</html>

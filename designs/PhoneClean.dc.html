@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clean Pro player page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2f5bff}a:hover{color:#1b3fd1}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 1600px; box-sizing: border-box; background: #f4f5f7; font-family: Inter, sans-serif; color: #14161c; overflow: hidden">
+  <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: #fff; border-bottom: 1px solid #e6e8ee">
+    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">reverses<span style="color: {{accent}}">hq</span></span>
+    <span style="font-size: 13px; color: #5b6170">Hosted by Jordan</span>
+  </div>
+  <div style="padding: 24px 20px 20px; background: #fff">
+    <div style="font-size: 13px; font-weight: 600; color: {{accent}}; letter-spacing: 0.08em; text-transform: uppercase">Reverse coed 6s · pairs</div>
+    <h1 style="margin: 8px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 38px; line-height: 1.02; letter-spacing: -0.02em">Reverses Showdown</h1>
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 18px; font-size: 15px">
+      <div style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6170" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Saturday, January 16</div>
+      <div style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6170" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>6:00 PM – 10:00 PM · 5 rounds</div>
+      <div style="display: flex; gap: 10px; align-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b6170" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>Volleydome · 2 courts</div>
+    </div>
+  </div>
+
+  <div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 14px">
+    <div style="background: #fff; border: 1px solid #e6e8ee; border-radius: 14px; padding: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-family: 'Space Grotesk', sans-serif; font-size: 20px">3 spots left</b><span style="font-size: 13px; color: #5b6170">12 / 15 pairs</span></div>
+      <div style="height: 8px; background: #e6e8ee; border-radius: 99px; margin-top: 10px; overflow: hidden"><div style="width: 80%; height: 100%; background: {{accent}}; border-radius: 99px"></div></div>
+    </div>
+
+    <div style="background: #fff; border: 1px solid #e6e8ee; border-radius: 14px; padding: 16px">
+      <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">Sign up your pair</div>
+      <label style="display: block; margin-top: 14px; font-size: 13px; font-weight: 600; color: #5b6170">Guy's name<input type="text" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px; border: 1px solid #d3d7e0; border-radius: 10px"></label>
+      <label style="display: block; margin-top: 12px; font-size: 13px; font-weight: 600; color: #5b6170">Girl's name<input type="text" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 12px; border: 1px solid #d3d7e0; border-radius: 10px"></label>
+      <div style="margin-top: 14px; font-size: 13px; font-weight: 600; color: #5b6170">Level</div>
+      <div style="display: flex; margin-top: 6px; background: #f0f2f6; border-radius: 10px; padding: 4px; gap: 4px">
+        <sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
+          <button type="button" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
+        </sc-for>
+      </div>
+      <div style="margin-top: 14px; background: #f0f4ff; border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.45">
+        <b>$40 per pair</b> by Interac e-transfer to <b>jordan@example.com</b>. Put both names in the message.
+        <button type="button" style="display: block; margin-top: 8px; min-height: 40px; padding: 0 14px; border: 1px solid {{accent}}; background: #fff; color: {{accent}}; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer">Copy email</button>
+      </div>
+      <button type="button" style="width: 100%; margin-top: 14px; min-height: 52px; border: 0; border-radius: 12px; background: {{accent}}; color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; cursor: pointer">Sign us up</button>
+    </div>
+
+    <div style="background: #fff; border: 1px solid #e6e8ee; border-radius: 14px; padding: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-family: 'Space Grotesk', sans-serif; font-size: 20px">Who's playing</b><span style="font-size: 13px; color: #5b6170">In sign-up order</span></div>
+      <ol style="list-style: none; margin: 10px 0 0; padding: 0">
+        <sc-for list="{{pairs}}" as="p" hint-placeholder-count="12">
+          <li style="display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid #eef0f4; font-size: 15px"><span style="width: 22px; color: #8a90a0; font-variant-numeric: tabular-nums">{{p.n}}</span><span>{{p.name}}</span></li>
+        </sc-for>
+      </ol>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2f5bff","options":["#2f5bff","#0e9f6e","#e5484d","#14161c"]},"$preview":{"width":390,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#2f5bff';
+    const picked = (this.state && this.state.level) || 'Intermediate';
+    const levels = ['Fun', 'Intermediate', 'Competitive'].map((label) => ({
+      label,
+      style: 'flex: 1; min-height: 44px; border: 0; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ' + (picked === label ? 'background: #fff; color: #14161c; box-shadow: 0 1px 3px rgba(20,22,28,0.15)' : 'background: transparent; color: #5b6170'),
+      pick: () => this.setState({ level: label })
+    }));
+    const names = ['Mike Tran & Sara Lopez', 'Dev Patel & Jess Kim', 'Tom Hardy & Amy Chen', 'Luis Diaz & Kate Moss', 'Ben Ode & Lia Park', 'Raj Singh & Emma Stone', 'Chris Pine & Zoe Lee', 'Sam Wu & Nina Gold', 'Owen Hart & Ivy Ross', 'Jake Long & Mia Fox', 'Noah Kim & Ella Ray', 'Leo Vance & Ruby Tran'];
+    return { accent, levels, pairs: names.map((name, i) => ({ n: i + 1, name })) };
+  }
+}
+</script>
+</body>
+</html>

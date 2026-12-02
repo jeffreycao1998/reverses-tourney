@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Organizer sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0c0c10}
+a{color:#c6ff3d}a:hover{color:#fff}
+input{font:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; color: #f2f2f5; background: repeating-linear-gradient(135deg, #0c0c10 0 38px, #121218 38px 76px); min-height: 820px; display: flex; align-items: center; padding: 56px 24px; box-sizing: border-box">
+  <div style="max-width: 1120px; width: 100%; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+    <div style="flex: 999 1 520px; min-width: 0">
+      <div style="display: inline-block; background: #c6ff3d; color: #0c0c10; font-weight: 700; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; padding: 6px 12px; transform: skewX(-12deg)">For organizers</div>
+      <h1 style="margin: 18px 0 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 96px; line-height: 0.9; text-transform: uppercase">Run your own<br><span style="color: #c6ff3d">reverses</span> tourney</h1>
+      <p style="margin: 22px 0 0; max-width: 500px; font-size: 19px; line-height: 1.55; color: #b9b9c6">Set the date and format, share one link, and we handle signups, waitlists, fair rotations and the court screen.</p>
+      <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 30px">
+        <div style="display: flex; gap: 12px; align-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c6ff3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Players sign up from a link. No account needed.</span></div>
+        <div style="display: flex; gap: 12px; align-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c6ff3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Caps at your limit and starts a waitlist automatically</span></div>
+        <div style="display: flex; gap: 12px; align-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c6ff3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>Even playing time, tracked game by game</span></div>
+      </div>
+    </div>
+
+    <div style="flex: 1 1 380px; background: #111118; border: 2px solid #2a2a36; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 36px; text-transform: uppercase">Sign in to organize</h2>
+      <p style="margin: 0; color: #b9b9c6; line-height: 1.5">You only need an account to create and manage tournaments.</p>
+      <a href="CreateTournament.dc.html" style="display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; background: #fff; color: #1f1f1f; text-decoration: none; font-weight: 700; font-size: 17px">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"></path><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"></path><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"></path></svg>
+        Continue with Google
+      </a>
+      <div style="display: flex; align-items: center; gap: 12px; color: #8a8a99; font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em"><span style="flex: 1; height: 1px; background: #2a2a36"></span>or<span style="flex: 1; height: 1px; background: #2a2a36"></span></div>
+      <label style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8a99">Email<input type="email" placeholder="you@example.com" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 14px; background: #0c0c10; border: 1px solid #34343f; color: #fff"></label>
+      <button type="button" style="min-height: 52px; border: 1px solid #c6ff3d; background: transparent; color: #c6ff3d; font: inherit; font-weight: 700; cursor: pointer">Email me a sign-in link</button>
+      <p style="margin: 4px 0 0; font-size: 13px; color: #8a8a99; line-height: 1.5">By continuing you agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+      <div style="border-top: 1px solid #2a2a36; padding-top: 14px; font-size: 14px; color: #b9b9c6">Just here to play? Open the link your organizer shared. You don't need to sign in.</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

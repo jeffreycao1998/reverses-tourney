@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Organizer dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0c0c10}
+a{color:#c6ff3d}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="font-family: Inter, sans-serif; color: #f2f2f5; background: #0c0c10; min-height: 100%">
+  <nav style="border-bottom: 1px solid #2a2a36; padding: 14px 24px">
+    <div style="max-width: 1220px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+      <span style="font-family: Anton, sans-serif; font-size: 24px; text-transform: uppercase">Reverses<span style="color: #c6ff3d">HQ</span></span>
+      <span style="width: 34px; height: 34px; border-radius: 50%; background: #2a2a36; display: grid; place-items: center; font-weight: 700">JD</span>
+    </div>
+  </nav>
+
+  <div style="max-width: 1220px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+    <aside style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px">
+      <a href="CreateTournament.dc.html" style="display: block; text-align: center; background: #c6ff3d; color: #0c0c10; text-decoration: none; padding: 14px; font-weight: 700">+ New tournament</a>
+      <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #8a8a99; margin-top: 14px">My tournaments</div>
+      <a href="#" style="display: block; text-decoration: none; color: #f2f2f5; background: #111118; border-left: 4px solid #c6ff3d; padding: 12px 14px"><b>Reverses Showdown</b><div style="font-size: 13px; color: #b9b9c6; margin-top: 2px">Sat, Jan 16 · Open</div></a>
+      <a href="#" style="display: block; text-decoration: none; color: #f2f2f5; padding: 12px 14px; border-left: 4px solid transparent"><b>Spring Mixer</b><div style="font-size: 13px; color: #8a8a99; margin-top: 2px">Draft</div></a>
+      <a href="#" style="display: block; text-decoration: none; color: #8a8a99; padding: 12px 14px; border-left: 4px solid transparent"><b>Fall Reverses</b><div style="font-size: 13px; margin-top: 2px">Nov 8 · Finished</div></a>
+    </aside>
+
+    <main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+        <div>
+          <span style="display: inline-block; background: #12351f; color: #6ee59a; font-size: 13px; font-weight: 700; padding: 4px 10px; text-transform: uppercase; letter-spacing: 0.1em">Registration open</span>
+          <h1 style="margin: 10px 0 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 56px; line-height: 1; text-transform: uppercase">Reverses Showdown</h1>
+          <p style="margin: 8px 0 0; color: #b9b9c6">Sat, Jan 16 · 6 PM – 10 PM · 2 courts · Mixer</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <button type="button" style="min-height: 46px; padding: 0 16px; background: transparent; border: 1px solid #34343f; color: #f2f2f5; font: inherit; cursor: pointer">Edit details</button>
+          <button type="button" style="min-height: 46px; padding: 0 16px; background: #f2f2f5; border: 0; color: #0c0c10; font: inherit; font-weight: 700; cursor: pointer">Open court screen</button>
+        </div>
+      </div>
+
+      <div style="background: #111118; border: 1px solid #2a2a36; padding: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+        <span style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #8a8a99">Player link</span>
+        <code style="flex: 1 1 260px; background: #0c0c10; border: 1px solid #34343f; padding: 12px; font-size: 15px; color: #f2f2f5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">reverseshq.netlify.app/t/reverses-showdown</code>
+        <button type="button" onClick="{{copy}}" style="min-height: 46px; padding: 0 18px; background: #c6ff3d; border: 0; color: #0c0c10; font: inherit; font-weight: 700; cursor: pointer">{{copyLabel}}</button>
+        <span style="flex-basis: 100%; font-size: 14px; color: #b9b9c6">Players open this to see the details and sign up. They don't need an account.</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+        <div style="background: #111118; border: 1px solid #2a2a36; padding: 16px"><div style="font-family: Anton, sans-serif; font-size: 40px; color: #c6ff3d">12<span style="color: #8a8a99; font-size: 24px">/15</span></div><div style="font-size: 13px; color: #b9b9c6">pairs confirmed</div></div>
+        <div style="background: #111118; border: 1px solid #2a2a36; padding: 16px"><div style="font-family: Anton, sans-serif; font-size: 40px">2</div><div style="font-size: 13px; color: #b9b9c6">on the waitlist</div></div>
+        <div style="background: #111118; border: 1px solid #2a2a36; padding: 16px"><div style="font-family: Anton, sans-serif; font-size: 40px">{{paidCount}}</div><div style="font-size: 13px; color: #b9b9c6">pairs paid</div></div>
+        <div style="background: #111118; border: 1px solid #2a2a36; padding: 16px"><div style="font-family: Anton, sans-serif; font-size: 40px">45</div><div style="font-size: 13px; color: #b9b9c6">days to go</div></div>
+      </div>
+
+      <section style="background: #111118; border: 1px solid #2a2a36">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 16px 18px; border-bottom: 1px solid #2a2a36">
+          <h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 24px; text-transform: uppercase">Registrations</h2>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <button type="button" style="min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid #34343f; color: #f2f2f5; font: inherit; cursor: pointer">Email all players</button>
+            <button type="button" style="min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid #34343f; color: #f2f2f5; font: inherit; cursor: pointer">Export CSV</button>
+            <button type="button" style="min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid #ff7a7a; color: #ff9a9a; font: inherit; cursor: pointer">Close registration</button>
+          </div>
+        </div>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; border-collapse: collapse; font-size: 15px; min-width: 640px">
+            <thead><tr style="text-align: left; color: #8a8a99; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em">
+              <th style="padding: 12px 18px; font-weight: 500">#</th><th style="padding: 12px 8px; font-weight: 500">Pair</th><th style="padding: 12px 8px; font-weight: 500">Level</th><th style="padding: 12px 8px; font-weight: 500">Signed up</th><th style="padding: 12px 8px; font-weight: 500">Status</th><th style="padding: 12px 18px; font-weight: 500">Paid</th>
+            </tr></thead>
+            <tbody>
+              <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+                <tr style="border-top: 1px solid #22222c">
+                  <td style="padding: 12px 18px; color: #8a8a99">{{r.n}}</td>
+                  <td style="padding: 12px 8px; font-weight: 500">{{r.pair}}</td>
+                  <td style="padding: 12px 8px; color: #b9b9c6">{{r.level}}</td>
+                  <td style="padding: 12px 8px; color: #b9b9c6">{{r.when}}</td>
+                  <td style="padding: 12px 8px"><span style="{{r.statusStyle}}">{{r.status}}</span></td>
+                  <td style="padding: 8px 18px"><button type="button" onClick="{{r.toggle}}" aria-pressed="{{r.paid}}" style="{{r.paidStyle}}">{{r.paidLabel}}</button></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { paid: { 0: true, 1: true, 3: true, 4: true, 6: true }, copied: false }; }
+  renderVals() {
+    const data = [
+      ['Mike Tran & Sara Lopez', 'Competitive', 'Dec 2', 'Confirmed'],
+      ['Dev Patel & Jess Kim', 'Intermediate', 'Dec 2', 'Confirmed'],
+      ['Tom Hardy & Amy Chen', 'Just for fun', 'Dec 3', 'Confirmed'],
+      ['Luis Diaz & Kate Moss', 'Intermediate', 'Dec 4', 'Confirmed'],
+      ['Ben Ode & Lia Park', 'Competitive', 'Dec 5', 'Confirmed'],
+      ['Raj Singh & Emma Stone', 'Intermediate', 'Dec 9', 'Waitlist #1'],
+      ['Chris Pine & Zoe Lee', 'Just for fun', 'Dec 10', 'Waitlist #2']
+    ];
+    const paid = this.state.paid;
+    const rows = data.map((d, i) => {
+      const isPaid = !!paid[i], wait = d[3].indexOf('Wait') === 0;
+      return {
+        n: i + 1, pair: d[0], level: d[1], when: d[2], status: d[3], paid: isPaid ? 'true' : 'false',
+        statusStyle: 'font-size: 13px; font-weight: 700; padding: 4px 8px; ' + (wait ? 'background: #2a1d0b; color: #ffcf70' : 'background: #12351f; color: #6ee59a'),
+        paidLabel: isPaid ? 'Paid' : 'Mark paid',
+        paidStyle: 'min-height: 40px; min-width: 104px; font: inherit; font-weight: 700; cursor: pointer; ' + (isPaid ? 'background: #c6ff3d; color: #0c0c10; border: 1px solid #c6ff3d' : 'background: transparent; color: #b9b9c6; border: 1px solid #34343f'),
+        toggle: () => this.setState({ paid: Object.assign({}, paid, { [i]: !isPaid }) })
+      };
+    });
+    const paidCount = Object.keys(paid).filter((k) => paid[k]).length;
+    return { rows, paidCount, copyLabel: this.state.copied ? 'Copied!' : 'Copy link', copy: () => this.setState({ copied: true }) };
+  }
+}
+</script>
+</body>
+</html>

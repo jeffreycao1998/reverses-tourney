@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tropical Court player page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0f6f78}a:hover{color:#0a4f55}
+input{font:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 1340px; box-sizing: border-box; background: #fbeed7; font-family: Nunito, sans-serif; color: #17363a; overflow: hidden; position: relative">
+  <div style="position: relative; background: {{sea}}; color: #fff; padding: 30px 22px 70px; overflow: hidden">
+    <div aria-hidden="true" style="position: absolute; right: -60px; top: -50px; width: 220px; height: 220px; border-radius: 50%; background: #ffc94d; opacity: 0.9"></div>
+    <svg aria-hidden="true" style="position: absolute; right: 18px; top: 40px" width="120" height="140" viewBox="0 0 120 140" fill="none"><path d="M60 140 C 62 100 66 70 74 40" stroke="#7a4a1f" stroke-width="6" stroke-linecap="round"></path><path d="M74 40 C 50 20 20 26 6 44 C 34 36 54 40 74 40Z" fill="#2f9e5b"></path><path d="M74 40 C 96 18 116 24 120 40 C 100 34 88 38 74 40Z" fill="#2f9e5b"></path><path d="M74 40 C 70 14 80 0 96 2 C 84 12 78 26 74 40Z" fill="#3fbf6f"></path><path d="M74 40 C 60 56 44 76 40 96 C 52 74 64 58 74 40Z" fill="#3fbf6f"></path></svg>
+    <div style="position: relative; font-weight: 800; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #ffe39a">Sat · Jan 16 · 6–10 PM</div>
+    <h1 style="position: relative; margin: 10px 0 0; font-family: Righteous, sans-serif; font-weight: 400; font-size: 46px; line-height: 0.98; max-width: 240px">Reverses Showdown</h1>
+    <p style="position: relative; margin: 14px 0 0; font-size: 16px; line-height: 1.45; max-width: 260px; color: #e2f6f4">Two courts at Volleydome. Mixed teams every round, so you'll play with everybody.</p>
+    <svg aria-hidden="true" style="position: absolute; left: 0; bottom: -1px" width="390" height="46" viewBox="0 0 390 46" preserveAspectRatio="none"><path d="M0 22 C 60 0 120 44 195 22 S 330 0 390 22 V46 H0Z" fill="#fbeed7"></path></svg>
+  </div>
+
+  <div style="padding: 4px 18px 0; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; gap: 10px">
+      <div style="flex: 1; background: #fff; border-radius: 22px; padding: 14px; text-align: center"><div style="font-family: Righteous, sans-serif; font-size: 34px; color: {{flower}}">3</div><div style="font-weight: 700; font-size: 13px">spots left</div></div>
+      <div style="flex: 1; background: #fff; border-radius: 22px; padding: 14px; text-align: center"><div style="font-family: Righteous, sans-serif; font-size: 34px; color: {{sea}}">12</div><div style="font-weight: 700; font-size: 13px">pairs in</div></div>
+      <div style="flex: 1; background: #fff; border-radius: 22px; padding: 14px; text-align: center"><div style="font-family: Righteous, sans-serif; font-size: 34px; color: #2f9e5b">$40</div><div style="font-weight: 700; font-size: 13px">per pair</div></div>
+    </div>
+
+    <div style="background: #fff; border-radius: 28px; padding: 20px">
+      <h2 style="margin: 0; font-family: Righteous, sans-serif; font-weight: 400; font-size: 26px">Sign up your pair</h2>
+      <label style="display: block; margin-top: 14px; font-weight: 700; font-size: 14px">The guy<input type="text" placeholder="Full name" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 13px 16px; border: 2px solid #f0dcb8; border-radius: 999px; background: #fffaf1"></label>
+      <label style="display: block; margin-top: 12px; font-weight: 700; font-size: 14px">The girl<input type="text" placeholder="Full name" style="display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 13px 16px; border: 2px solid #f0dcb8; border-radius: 999px; background: #fffaf1"></label>
+      <div style="margin-top: 14px; font-weight: 700; font-size: 14px">Your vibe</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
+        <sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
+          <button type="button" onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
+        </sc-for>
+      </div>
+      <div style="margin-top: 16px; border-radius: 20px; padding: 14px 16px; background: #e5f5f3; font-size: 15px; line-height: 1.45">
+        <div style="font-weight: 800">Pay by e-transfer</div>
+        Send <b>$40</b> to <b>jordan@example.com</b> with both names in the message.
+      </div>
+      <button type="button" style="width: 100%; margin-top: 16px; min-height: 56px; border: 0; border-radius: 999px; background: {{flower}}; color: #fff; font-family: Righteous, sans-serif; font-size: 20px; cursor: pointer; box-shadow: 0 6px 0 #c9354f">Count us in!</button>
+    </div>
+
+    <div style="background: #fff; border-radius: 28px; padding: 20px">
+      <h2 style="margin: 0 0 8px; font-family: Righteous, sans-serif; font-weight: 400; font-size: 26px">On the sand</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <sc-for list="{{pairs}}" as="p" hint-placeholder-count="12">
+          <span style="display: inline-flex; gap: 6px; align-items: center; padding: 7px 12px; border-radius: 999px; background: #fbeed7; font-size: 14px; font-weight: 700"><span style="color: {{sea}}">{{p.n}}</span>{{p.name}}</span>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"sea":{"editor":"color","default":"#0f7c86","options":["#0f7c86","#1d5fa8","#2f9e5b","#6b3fd4"]},"flower":{"editor":"color","default":"#e93d5c","options":["#e93d5c","#ff7a2f","#d63fa0","#0f7c86"]},"$preview":{"width":390,"height":1340}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sea = this.props.sea ?? '#0f7c86';
+    const flower = this.props.flower ?? '#e93d5c';
+    const picked = (this.state && this.state.level) || 'Chill';
+    const levels = ['Chill', 'Decent', 'Spikey'].map((label) => ({
+      label,
+      style: 'min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-weight: 800; cursor: pointer; ' + (picked === label ? 'border: 2px solid ' + sea + '; background: ' + sea + '; color: #fff' : 'border: 2px solid #f0dcb8; background: #fff; color: #17363a'),
+      pick: () => this.setState({ level: label })
+    }));
+    const names = ['Mike & Sara', 'Dev & Jess', 'Tom & Amy', 'Luis & Kate', 'Ben & Lia', 'Raj & Emma', 'Chris & Zoe', 'Sam & Nina', 'Owen & Ivy', 'Jake & Mia', 'Noah & Ella', 'Leo & Ruby'];
+    return { sea, flower, levels, pairs: names.map((name, i) => ({ n: i + 1, name })) };
+  }
+}
+</script>
+</body>
+</html>

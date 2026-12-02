@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sticker Zine signup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Gaegu:wght@700&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fbf7ef}
+a{color:#111}a:hover{color:#0078bf}
+input,select,textarea{font:inherit}
+</style>
+</helmet>
+<div style="font-family: 'Work Sans', sans-serif; color: #111; background: #fbf7ef; background-image: radial-gradient(#e6dcc8 1px, transparent 1px); background-size: 22px 22px; min-height: 100%">
+  <header style="max-width: 1120px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+    <div style="flex: 999 1 560px; min-width: 0">
+      <div style="font-family: Gaegu, cursive; font-size: 30px; color: #0078bf; transform: rotate(-3deg); display: inline-block">ok listen up, volleyball people</div>
+      <h1 style="margin: 10px 0 0; font-family: 'Rubik Mono One', sans-serif; font-weight: 400; font-size: 84px; line-height: 0.98; letter-spacing: -0.02em">
+        <span style="display: inline-block; background: {{accent}}; color: #fff; padding: 4px 14px; transform: rotate(-2deg)">REVERSES</span><br>
+        <span style="display: inline-block; margin-top: 8px">TOURNEY</span>
+        <span style="display: inline-block; background: #0078bf; color: #fff; padding: 4px 14px; transform: rotate(2deg); font-size: 56px; vertical-align: middle">'26</span>
+      </h1>
+      <p style="margin: 24px 0 0; max-width: 520px; font-size: 20px; line-height: 1.5">Four hours. Two courts. Thirty humans in pairs. Teams get mixed every round, so you'll meet everybody.</p>
+    </div>
+    <div style="flex: 1 1 300px; position: relative; background: #fff; border: 3px solid #111; padding: 26px 24px 22px; transform: rotate(2deg); box-shadow: 8px 8px 0 #111">
+      <div aria-hidden="true" style="position: absolute; top: -16px; left: 50%; margin-left: -60px; width: 120px; height: 30px; background: rgba(255,72,176,0.45); transform: rotate(-4deg)"></div>
+      <div style="font-family: Gaegu, cursive; font-size: 30px; margin-bottom: 8px">the deets</div>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 18px">
+        <div><b>When:</b> Sat, [DATE]</div>
+        <div><b>Time:</b> [START] – [END]</div>
+        <div><b>Where:</b> [VENUE]</div>
+        <div><b>Cost:</b> [$ PER PAIR]</div>
+      </div>
+      <a href="#form-c" style="display: block; margin-top: 18px; text-align: center; background: #111; color: #fbf7ef; text-decoration: none; padding: 14px; font-family: 'Rubik Mono One', sans-serif; font-size: 16px">Sign up ↓</a>
+    </div>
+  </header>
+
+  <section style="max-width: 1120px; margin: 0 auto; padding: 16px 24px 40px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: center">
+    <div style="width: 170px; height: 170px; border-radius: 50%; background: {{accent}}; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-8deg); border: 3px solid #111"><span style="font-family: 'Rubik Mono One', sans-serif; font-size: 52px; line-height: 1">30</span><span style="font-weight: 700">players max</span></div>
+    <div style="width: 170px; height: 170px; background: #ffd60a; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(5deg); border: 3px solid #111; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)"><span style="font-family: 'Rubik Mono One', sans-serif; font-size: 40px; line-height: 1; margin-top: 18px">2</span><span style="font-weight: 700; font-size: 14px">courts</span></div>
+    <div style="width: 170px; height: 170px; border-radius: 28px; background: #0078bf; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-4deg); border: 3px solid #111"><span style="font-family: 'Rubik Mono One', sans-serif; font-size: 44px; line-height: 1">4 hrs</span><span style="font-weight: 700">of volleyball</span></div>
+    <div style="width: 170px; height: 170px; border-radius: 50%; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(7deg); border: 3px dashed #111"><span style="font-family: 'Rubik Mono One', sans-serif; font-size: 52px; line-height: 1">24</span><span style="font-weight: 700; text-align: center">on court<br>every round</span></div>
+  </section>
+
+  <section style="max-width: 1120px; margin: 0 auto; padding: 24px 24px 32px">
+    <h2 style="margin: 0 0 22px; font-family: 'Rubik Mono One', sans-serif; font-weight: 400; font-size: 38px">How it works</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px">
+      <div style="background: #fff; border: 3px solid #111; padding: 22px; transform: rotate(-1deg)"><div style="font-family: Gaegu, cursive; font-size: 34px; color: {{accent}}">1. pair up</div><p style="margin: 6px 0 0; line-height: 1.5">One guy + one girl per sign-up. Ride or die for the day.</p></div>
+      <div style="background: #fff; border: 3px solid #111; padding: 22px; transform: rotate(1deg)"><div style="font-family: Gaegu, cursive; font-size: 34px; color: #0078bf">2. get mixed</div><p style="margin: 6px 0 0; line-height: 1.5">Three pairs make a team of six, playing reverse coed rules.</p></div>
+      <div style="background: #fff; border: 3px solid #111; padding: 22px; transform: rotate(-1deg)"><div style="font-family: Gaegu, cursive; font-size: 34px; color: #111">3. play lots</div><p style="margin: 6px 0 0; line-height: 1.5">24 on court each round. We count every game so it's fair.</p></div>
+    </div>
+  </section>
+
+  <section id="form-c" style="max-width: 860px; margin: 0 auto; padding: 40px 24px 80px">
+    <form style="position: relative; background: #fff; border: 3px solid #111; padding: 36px; box-shadow: 12px 12px 0 #0078bf">
+      <div aria-hidden="true" style="position: absolute; top: -18px; right: 40px; width: 130px; height: 32px; background: rgba(255,214,10,0.7); transform: rotate(5deg)"></div>
+      <h2 style="margin: 0; font-family: 'Rubik Mono One', sans-serif; font-weight: 400; font-size: 36px">Sign your pair up</h2>
+      <p style="margin: 6px 0 24px; font-family: Gaegu, cursive; font-size: 24px; color: #555">first come, first served (we'll email you!)</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="font-weight: 700; font-size: 18px"><span style="background: #0078bf; color: #fff; padding: 2px 8px">Player 1</span> the guy</div>
+          <label style="font-weight: 500">Full name<input type="text" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 12px; border: 2px solid #111; border-radius: 0; background: #fbf7ef"></label>
+          <label style="font-weight: 500">Email<input type="email" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 12px; border: 2px solid #111; border-radius: 0; background: #fbf7ef"></label>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <div style="font-weight: 700; font-size: 18px"><span style="background: {{accent}}; color: #fff; padding: 2px 8px">Player 2</span> the girl</div>
+          <label style="font-weight: 500">Full name<input type="text" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 12px; border: 2px solid #111; border-radius: 0; background: #fbf7ef"></label>
+          <label style="font-weight: 500">Email<input type="email" style="display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 12px; border: 2px solid #111; border-radius: 0; background: #fbf7ef"></label>
+        </div>
+      </div>
+      <p style="margin: 22px 0 8px; font-weight: 700">Vibe check: how do you play?</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap">
+        <sc-for list="{{skills}}" as="s" hint-placeholder-count="3">
+          <button type="button" onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button>
+        </sc-for>
+      </div>
+      <label style="display: flex; gap: 10px; align-items: center; margin-top: 20px"><input type="checkbox" style="width: 20px; height: 20px; accent-color: #111">We both agree to play at our own risk.</label>
+      <button type="submit" style="width: 100%; margin-top: 24px; padding: 18px; border: 3px solid #111; background: {{accent}}; color: #fff; font-family: 'Rubik Mono One', sans-serif; font-size: 22px; cursor: pointer; box-shadow: 5px 5px 0 #111">Sign us up!</button>
+    </form>
+    <p style="margin-top: 26px; text-align: center; font-family: Gaegu, cursive; font-size: 24px">questions? email [YOUR EMAIL]</p>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#e6007e","options":["#e6007e","#ff5a1f","#00a651","#6a2bd9"]},"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#e6007e';
+    const picked = this.state && this.state.skill;
+    const base = 'flex: 1; min-width: 150px; min-height: 50px; padding: 12px; font: inherit; font-weight: 700; cursor: pointer; border: 2px solid #111; ';
+    const skills = ['just for fun', 'pretty decent', 'here to win'].map((label, i) => ({
+      label,
+      style: base + 'transform: rotate(' + (i - 1) + 'deg); ' + (picked === label ? 'background: #ffd60a; color: #111; box-shadow: 4px 4px 0 #111' : 'background: #fff; color: #111'),
+      pick: () => this.setState({ skill: label })
+    }));
+    return { accent, skills };
+  }
+}
+</script>
+</body>
+</html>
