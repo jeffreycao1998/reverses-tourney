@@ -4,7 +4,7 @@ A small web app for running reverse coed 6s volleyball tournaments: player sign-
 
 ## Run it locally
 
-Needs Node 18 or newer. There are no packages to install.
+Needs Node 18 or newer. Run `npm install` once (the only packages are for Netlify Database, which local mode doesn't use).
 
 ```bash
 npm start
@@ -15,6 +15,18 @@ Then open http://localhost:8899. Use `npm run dev` instead to restart automatica
 Data is kept in `data/db.json` (not committed). Delete that file to start fresh.
 
 To fill it with sample data, sign up in the app, then stop the server and run `npm run seed` (or `npm run seed -- you@example.com` for a specific account). It adds five sample tournaments (two finished, with round robin, bracket and final scores, one tonight mid round robin, one upcoming, one draft) with players repeating across events, so the leaderboard has numbers. Running it again replaces the samples; nothing else is touched.
+
+## Deploy to Netlify
+
+The repo is set up for Netlify with **Netlify Database** (managed Postgres):
+
+- `netlify/functions/app.mjs` runs the whole app as one function, using the same handler as `server.js`. The CSS and scripts in `public/` are published as static files (`netlify.toml`).
+- `@netlify/database` in `package.json` makes Netlify create the database on the first deploy, and the migration in `netlify/database/migrations/` creates its one table, `records`: one row per user, login session, tournament, registration and solo sign-up, with the record as JSON.
+- Each request loads the data, runs as usual and saves only what changed, in one transaction (`lib/pgstore.js`). Requests that change things take a lock and run one at a time, so simultaneous sign-ups can't overwrite each other or get past the player cap. The whole data set is loaded per request, which is fine for a few hundred tournaments; past that, move to proper tables.
+- **Time zone:** dates (when sign-ups close, sign-up times) follow `America/Edmonton`. Set a `TIME_ZONE` environment variable on the site (e.g. `America/Toronto`) to change it.
+- Netlify Database needs a credit-based plan (new Free plans are); an active database uses credits.
+- Deploy previews get their own copy of the database, made from the live data, so they include players' names and emails; preview links are public.
+- Local data (`data/db.json`) isn't copied to Netlify: the live site starts empty.
 
 ## What's in it
 

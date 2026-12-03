@@ -474,9 +474,15 @@ async function handle(req, res) {
   return notFound(res, user);
 }
 
-http.createServer((req, res) => {
-  handle(req, res).catch((err) => {
-    console.error(err);
-    if (!res.headersSent) send(res, 500, 'Something went wrong.');
-  });
-}).listen(PORT, () => console.log(`Reverses Tourney running at http://localhost:${PORT}`));
+module.exports = { handle, send };
+
+// `npm start` / `npm run dev`: a plain Node server with the data in data/db.json.
+// On Netlify, netlify/functions/app.mjs runs handle() for each request instead, with the data in Postgres.
+if (require.main === module) {
+  http.createServer((req, res) => {
+    handle(req, res).catch((err) => {
+      console.error(err);
+      if (!res.headersSent) send(res, 500, 'Something went wrong.');
+    });
+  }).listen(PORT, () => console.log(`Reverses Tourney running at http://localhost:${PORT}`));
+}

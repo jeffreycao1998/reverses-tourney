@@ -1,0 +1,7 @@
+# Netlify: the CSS and scripts in /public are published as static files, and every other path runs the app
+# (netlify/functions/app.mjs). Data lives in Netlify Database: the table is created by the migration in
+# netlify/database/migrations on the first deploy. The function's files ship as they are (Netlify's default for
+# ES module functions), so Node runs server.js and lib/ unchanged.
+[build]
+  command = "mkdir -p dist && cp -R public dist/public"
+  publish = "dist"
