@@ -391,13 +391,18 @@ async function handle(req, res) {
     const b = await readBody(req);
     const back = (msg) => redirect(res, `/t/${t.slug}${msg ? '?notice=' + encodeURIComponent(msg) : ''}#schedule`);
     if (b.action === 'clear') store.updateTournament(t, { rrPlan: null });
-    else if (b.action === 'build') {
+    else if (b.action === 'build' || b.action === 'reset-all') {
+      const reset = b.action === 'reset-all';
+      if (reset && (!t.rounds?.length || t.brackets || store.isPast(t) ||
+          b.snapshot !== JSON.stringify(t.rounds.map(r => [r.startedAt, r.scores])))) {
+        return back('The schedule has changed or can no longer be reset. Review the schedule first.');
+      }
       const pairIds = store.registrationsFor(t).filter((r) => r.confirmed).map((r) => r.id);
       if (t.brackets) return back('The round robin is over, so there is nothing left to schedule.');
       if (pairIds.length < 2) return back('You need at least 2 guys and 2 girls confirmed to build the schedule.');
-      const built = rrplan.build(t, pairIds, t.rounds || []);
+      const built = rrplan.build(t, pairIds, reset ? [] : (t.rounds || []));
       if (!built) return back('Every round robin round has been played.');
-      store.updateTournament(t, { rrPlan: built });
+      store.updateTournament(t, reset ? { rounds: [], rrPlan: built } : { rrPlan: built });
     }
     return back();
   }

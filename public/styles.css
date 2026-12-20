@@ -509,3 +509,8 @@ tr.sum.open .sum-more::after { content: 'Hide teams ▾'; }
   .sum-scores { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sum-who, .sum-more { flex: none; white-space: nowrap; }
 }
+
+#rebuild-options { width: min(410px, 92vw); margin: auto; color: inherit; }
+#rebuild-options::backdrop { background: rgba(22, 18, 54, .45); }
+#rebuild-options p { margin: 8px 0 0; }
+#rebuild-options .btn { white-space: normal; }
