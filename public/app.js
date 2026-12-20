@@ -375,3 +375,8 @@ document.addEventListener('change', (e) => {
   if (group) pin(group, e.target.value);
 });
 initSchedules();
+
+document.addEventListener('click', (event) => {
+  if (event.target.closest('[data-rebuild]')) document.getElementById('rebuild-options').showModal();
+  if (event.target.closest('[data-dismiss-rebuild]')) event.target.closest('dialog').close();
+});
