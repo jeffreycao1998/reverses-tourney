@@ -387,11 +387,28 @@ mark.me { background: #fff1b8; color: inherit; padding: 0 4px; border-radius: 4p
 .ng-key { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
 .ng-key.rr, .ng-bar .rr { background: var(--ng-rr-b); } .ng-key.br, .ng-bar .br { background: var(--ng-br-b); } .ng-key.fin, .ng-bar .fin { background: var(--gold); }
 .ng-games { display: grid; gap: 5px; }
-.ng-grow { display: grid; grid-template-columns: 110px 1fr 40px; gap: 10px; align-items: center; font-size: 12.5px; }
+.ng-grow { display: grid; grid-template-columns: 110px 1fr 48px; gap: 10px; align-items: center; font-size: 12.5px; }
 .ng-grow b { text-align: right; }
+.ng-gdetail { grid-column: 1 / -1; margin: -2px 0 4px; color: var(--muted, #6b7280); font-size: 12px; }
 .ng-bar { display: flex; height: 14px; border-radius: 5px; overflow: hidden; border: 1.5px solid var(--ink); background: #fff; }
 .ng-bar i { display: block; height: 100%; }
 .ng-bar i + i { border-left: 2px solid #fff; }
+.ng-note { font-size: 12px; color: var(--muted); margin: 0 0 6px; line-height: 1.45; }
+.ng-sample-wrap { overflow-x: auto; margin-bottom: 6px; }
+.ng-sample { border-collapse: collapse; font-size: 11px; width: 100%; }
+.ng-sample th, .ng-sample td { border: 1.5px solid var(--line); padding: 3px 4px; vertical-align: top; text-align: left; }
+.ng-sample thead th { font-size: 11.5px; font-weight: 800; background: var(--ng-rr); }
+.ng-sample tbody th { font-weight: 800; white-space: nowrap; }
+.ng-sample tbody th span { display: block; font-weight: 600; color: var(--muted); font-size: 10.5px; }
+.ng-sample td { min-width: 62px; }
+.ng-chip { display: inline-block; min-width: 17px; padding: 0 3px; margin: 1px; border-radius: 4px; text-align: center; font-weight: 800; font-size: 10.5px; line-height: 16px; color: #fff; }
+.ng-chip.g { background: var(--ng-guy); } .ng-chip.h { background: var(--ng-girl); } .ng-chip.p { background: var(--purple); }
+.ng-none { color: var(--muted); }
+.ng-chip[data-p] { cursor: pointer; transition: opacity 0.12s, transform 0.12s; }
+.ng-hl .ng-chip[data-p] { opacity: 0.18; }
+.ng-hl .ng-chip.on { opacity: 1; transform: scale(1.18); box-shadow: 0 0 0 2px var(--ink); }
+.ng-hl tr.on > th { background: var(--ng-rr); }
+.ng-hl-note { min-height: 1.45em; font-weight: 600; color: var(--ink); }
 
 /* Tournament form: settings on the left; a wide right column pinned beside them with a compact summary
    and the night graphic, sized to fit one screen. */
@@ -415,4 +432,80 @@ mark.me { background: #fff1b8; color: inherit; padding: 0 4px; border-radius: 4p
 @media (max-width: 640px) {
   .side-col .summary { grid-template-columns: 1fr; }
   .side-col .summary .summary-actions { grid-column: 1; grid-row: auto; }
+}
+.btn:disabled, .btn:disabled:hover { opacity: 0.45; cursor: not-allowed; transform: none; }
+/* Schedule tab: every round in one table, names as chips (public/app.js lights up one person's games) */
+[data-sched] { --ng-rr: #d9f3ee; --ng-guy: #4b3fa0; --ng-girl: #e0574a; }
+.sched-table { font-size: 12px; }
+.sched-table thead th { position: sticky; top: 0; }
+.sched-table td { min-width: 112px; }
+.sched-table td:last-child { min-width: 150px; }
+.sched-table .ng-chip.nm { display: block; text-align: left; font-size: 11.5px; font-weight: 700; line-height: 18px; padding: 0 6px; margin: 2px 0; white-space: nowrap; }
+.sched-table td:last-child .ng-chip.nm { display: inline-block; margin: 2px 2px 0 0; }
+.sched-table .ng-chip.me { box-shadow: 0 0 0 2px var(--gold); }
+.sched-table .sc { display: block; text-align: right; font-size: 12px; line-height: 15px; color: var(--muted); }
+.sched-table .sc.win { color: var(--teal-dark); }
+.sched-table tbody th .now { font-style: normal; font-size: 9.5px; font-weight: 800; text-transform: uppercase; background: var(--gold); border-radius: 4px; padding: 0 4px; }
+.sched-table tbody th .ph { color: var(--purple); }
+.sched-table tr.cur > th { background: #fff7d6; }
+.sched-table tr.planned > td { background: #fcfbff; }
+.sched-table tr.todo > td { font-size: 12px; font-style: italic; }
+.sched-table .btag.xs { display: inline-block; font-size: 9.5px; padding: 0 5px; margin-bottom: 2px; }
+.sched-find-wrap { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.sched-find { font: inherit; padding: 4px 8px; border: 2px solid var(--ink); border-radius: 8px; background: #fff; max-width: 180px; }
+.sched-table .ng-chip.on, .tier-row .ng-chip.on { transform: none !important; }
+
+.tier-row { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
+.tier-row .btag { margin-right: 6px; }
+.tier-row .ng-chip.nm { font-size: 11.5px; font-weight: 700; line-height: 18px; padding: 0 6px; }
+.tier-head { margin-top: 18px; }
+.sched-findbar .ng-hl-note { margin: 6px 0 0; }
+
+/* Schedule tab readability: light name tags (solid when picked), folded finished rounds, stacked cards on phones */
+[data-sched] .ng-chip.nm.g { background: #e9e6fa; color: #2f2580; }
+[data-sched] .ng-chip.nm.h { background: #fde7e4; color: #a3302a; }
+.ng-hl .ng-chip.nm[data-p] { opacity: 0.38; }
+.ng-hl .ng-chip.nm.on { opacity: 1; box-shadow: none; }
+[data-sched] .ng-chip.nm.on.g { background: var(--ng-guy); color: #fff; }
+[data-sched] .ng-chip.nm.on.h { background: var(--ng-girl); color: #fff; }
+.sched-table .ng-chip.me { box-shadow: 0 0 0 2px var(--gold); }
+.sched-table tr.full { display: none; }
+.sched-table tr.sum.open + tr.full { display: table-row; }
+.sched-table tr.full > th { font-size: 0; } /* the round is already on its folded line */
+.sched-table tr.sum > td { padding: 0; }
+.sum-btn { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; width: 100%; padding: 6px 8px; border: 0; background: none; font: inherit; font-size: 12.5px; text-align: left; color: var(--ink); cursor: pointer; }
+.sum-btn:hover { background: #faf8ff; }
+.sum-scores { font-weight: 700; }
+.sum-who { font-weight: 800; color: var(--purple); }
+.sum-who:empty { display: none; }
+.sum-more { margin-left: auto; color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+.sum-more::after { content: 'Show teams ▸'; }
+tr.sum.open .sum-more::after { content: 'Hide teams ▾'; }
+.ng-hl tr.sum.on { background: #f3f0ff; }
+
+@media (max-width: 640px) {
+  .sched-table, .sched-table tbody { display: block; }
+  .sched-table thead { display: none; }
+  .sched-table tr { display: flex; flex-wrap: wrap; margin-bottom: 8px; border: 1.5px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .sched-table th, .sched-table td { border: 0; }
+  .sched-table tbody th { flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 5px 8px; background: var(--ng-rr); }
+  .sched-table tbody th::before { content: 'Round'; }
+  .sched-table tbody th span { display: inline; }
+  .sched-table td { flex: 1 1 50%; min-width: 0; padding: 4px 6px 6px; }
+  .sched-table td[data-team]:not(.sit)::before { content: attr(data-team); display: block; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .sched-table td.sit { flex-basis: 100%; border-top: 1.5px dashed var(--line); }
+  .sched-table td.sit::before { content: 'Sit out'; display: block; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .sched-table td[colspan] { flex-basis: 100%; }
+  .sched-table tr.full { display: none; margin-top: -8px; border-top: 0; border-radius: 0 0 10px 10px; }
+  .sched-table tr.sum.open { border-radius: 10px 10px 0 0; }
+  .sched-table tr.sum.open + tr.full { display: flex; }
+  .sched-table tr.full > th { display: none; }
+  .sched-table td { min-width: 0 !important; }
+}
+/* Pointing at names mustn't move anything: room for a long games line, and folded rows that never wrap. */
+.sched-findbar .ng-hl-note { min-height: 3em; }
+@media (hover: hover) {
+  .sum-btn { flex-wrap: nowrap; }
+  .sum-scores { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sum-who, .sum-more { flex: none; white-space: nowrap; }
 }

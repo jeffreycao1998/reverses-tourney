@@ -6,27 +6,49 @@ document.addEventListener('submit', (e) => {
 
 // For the organizer, buttons (paid, scores, rounds, remove...) update the page in place instead of
 // loading it again, so they don't pile up entries in the browser history and Back still leaves the page.
+// Identifies a field across a page update: its form's address and hidden fields (e.g. which court), and its name.
+function fieldKey(form, input) {
+  const hidden = [...form.querySelectorAll('input[type=hidden]')].map((h) => h.name + '=' + h.value).join('&');
+  return (form.getAttribute('action') || '') + '?' + hidden + '#' + input.name;
+}
 document.addEventListener('submit', async (e) => {
   const form = e.target;
-  if (e.defaultPrevented || form.method.toLowerCase() !== 'post' || !form.closest('[data-inplace]')) return;
+  // Read the attributes: a button named "action" (or "method") hides form.action (form.method) behind itself.
+  if (e.defaultPrevented || (form.getAttribute('method') || '').toLowerCase() !== 'post' || !form.closest('[data-inplace]')) return;
   e.preventDefault();
   const button = e.submitter;
   const body = new URLSearchParams(new FormData(form));
   if (button && button.name) body.append(button.name, button.value);
   if (button) button.disabled = true;
   try {
-    const res = await fetch(form.action, { method: 'POST', body, credentials: 'same-origin' });
+    const res = await fetch(new URL(form.getAttribute('action') || location.href, location.href), { method: 'POST', body, credentials: 'same-origin' });
     const to = new URL(res.url);
     if (!res.ok || to.pathname !== location.pathname) { location.assign(res.url); return; }
     const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
     const fresh = doc.querySelector('main');
     if (!fresh) { location.assign(res.url); return; }
     const y = window.scrollY;
+    // Keep what's typed but not saved in the other forms (e.g. the other courts' scores) across the update.
+    const typed = new Map();
+    document.querySelectorAll('main form').forEach((f) => {
+      if (f === form) return;
+      f.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea').forEach((input) => {
+        if (input.value !== input.defaultValue) typed.set(fieldKey(f, input), input.value);
+      });
+    });
+    const focused = document.activeElement && document.activeElement.form && document.activeElement.form !== form
+      ? fieldKey(document.activeElement.form, document.activeElement) : null;
     document.querySelector('main').replaceWith(fresh);
+    fresh.querySelectorAll('form').forEach((f) => f.querySelectorAll('input, textarea').forEach((input) => {
+      const k = fieldKey(f, input);
+      if (typed.has(k)) input.value = typed.get(k);
+      if (k === focused) input.focus({ preventScroll: true });
+    }));
     document.title = doc.title;
     // Keep the address in step (e.g. a notice), without adding a history entry.
     history.replaceState(history.state, '', to.pathname + to.search + location.hash);
     applyTab();
+    initSchedules();
     window.scrollTo(0, y);
     const alert = fresh.querySelector('[role="alert"]');
     if (alert && to.search.includes('notice=')) alert.scrollIntoView({ block: 'center' });
@@ -188,7 +210,7 @@ if (form && window.Schedule) {
 
 // Tournament page tabs: Info / People / Courts / Stats. The address hash picks the tab (server redirects
 // use anchors like #rounds or #signup, which map onto a tab). Switching tabs doesn't add history entries.
-const TAB_FOR = { info: 'info', signup: 'info', done: 'info', people: 'people', pairs: 'people', courts: 'courts', rounds: 'courts', brackets: 'courts', earlier: 'courts', stats: 'stats', standings: 'stats', 'playing-time': 'stats', 'playoff-standings': 'stats' };
+const TAB_FOR = { info: 'info', signup: 'info', done: 'info', people: 'people', pairs: 'people', courts: 'courts', rounds: 'courts', brackets: 'schedule', schedule: 'schedule', 'schedule-table': 'schedule', earlier: 'courts', stats: 'stats', standings: 'stats', 'playing-time': 'stats', 'playoff-standings': 'stats' };
 function applyTab() {
   const main = document.querySelector('main[data-default-tab]');
   if (!main) return;
@@ -248,7 +270,7 @@ if (document.querySelector('main[data-live]')) {
       if (!res.ok) return;
       const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
       const main = document.querySelector('main[data-live]');
-      ['people', 'courts', 'stats'].forEach((name) => {
+      ['people', 'courts', 'schedule', 'stats'].forEach((name) => {
         const cur = main.querySelector(`[data-panel="${name}"]`), fresh = doc.querySelector(`[data-panel="${name}"]`);
         if (!cur || !fresh) return;
         const open = new Set([...cur.querySelectorAll('details[open]')].map((d) => d.id));
@@ -259,6 +281,97 @@ if (document.querySelector('main[data-live]')) {
       if (tabs && freshTabs) tabs.innerHTML = freshTabs.innerHTML;
       applyTab();
       tickClocks();
+      initSchedules();
     } catch (e) { /* offline for a moment: try again next time */ }
   }, 20000);
 }
+
+// Schedule tables: the sample round robin on the tournament form (public/night.js) and the Schedule tab's round robin,
+// bracket and final tables. Point at a person to light up every game they play (in every table of the group, marked
+// data-sched) and see them listed; tap (or click), or pick them in "Find", to keep them lit. Tables are redrawn
+// (settings change, live refresh), so the Schedule tab's pick is kept here and put back by initSchedules(); a
+// logged-in player starts picked out.
+let schedPin = null;
+const groupOf = (el) => (el && el.closest ? el.closest('[data-sched]') : null);
+function showPerson(group, who) {
+  group.classList.toggle('ng-hl', !!who);
+  group.querySelectorAll('.on').forEach((x) => x.classList.remove('on'));
+  group.querySelectorAll('.sum-who').forEach((x) => { x.textContent = ''; });
+  const note = group.querySelector('.ng-hl-note');
+  if (note && note.dataset.default == null) note.dataset.default = note.textContent;
+  const find = group.querySelector('.sched-find');
+  if (find) find.value = group.dataset.pin || '';
+  const games = [], sits = [];
+  let title = '';
+  if (who) group.querySelectorAll('.ng-chip[data-p="' + who + '"]').forEach((chip) => {
+    chip.classList.add('on');
+    title = chip.title;
+    const td = chip.closest('td');
+    if (!td) return; // a bracket list, not a game
+    const tr = td.closest('tr');
+    const team = td.dataset.team != null ? td.dataset.team : tr.closest('table').querySelectorAll('thead th')[[...tr.children].indexOf(td)].dataset.team;
+    tr.classList.add('on');
+    // A folded (finished) round: say where they were on its one line.
+    const sum = tr.classList.contains('full') && tr.previousElementSibling;
+    if (sum) { sum.classList.add('on'); sum.querySelector('.sum-who').textContent = chip.title.split(' ')[0] + ': ' + (team || 'sat out'); }
+    if (team) games.push([+tr.dataset.round, 'round ' + tr.dataset.round + ' on ' + team]); else sits.push(+tr.dataset.round);
+  });
+  if (!note) return;
+  // The line only ever grows, so pointing at someone with more games doesn't push the tables down and back.
+  const keep = () => { note.style.minHeight = Math.max(note.offsetHeight, parseFloat(note.style.minHeight) || 0) + 'px'; };
+  if (!title) { note.textContent = note.dataset.default; keep(); return; }
+  games.sort((a, b) => a[0] - b[0]);
+  sits.sort((a, b) => a - b);
+  note.textContent = title + ': ' + games.length + ' game' + (games.length === 1 ? '' : 's') + (games.length ? ' (' + games.map((g) => g[1]).join(', ') + ')' : '')
+    + (sits.length ? '. Sits out round' + (sits.length > 1 ? 's ' : ' ') + sits.join(', ') + '.' : '.');
+  keep();
+}
+window.addEventListener('resize', () => document.querySelectorAll('.ng-hl-note').forEach((n) => { n.style.minHeight = ''; }));
+function pin(group, who) {
+  if (who) group.dataset.pin = who; else delete group.dataset.pin;
+  if (group.dataset.panel) schedPin = who || '';
+  showPerson(group, who);
+}
+// Finished rounds someone opened stay open across redraws.
+const openRounds = new Set();
+const sumKey = (sum) => {
+  const sec = sum.closest('section');
+  return sec.id + '/' + [...sec.querySelectorAll('table')].indexOf(sum.closest('table')) + '/' + sum.dataset.sum;
+};
+function setOpen(sum, open) {
+  sum.classList.toggle('open', open);
+  sum.querySelector('.sum-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest && e.target.closest('.sum-btn');
+  if (!btn) return;
+  const sum = btn.closest('tr.sum'), open = !sum.classList.contains('open');
+  setOpen(sum, open);
+  if (open) openRounds.add(sumKey(sum)); else openRounds.delete(sumKey(sum));
+});
+function initSchedules() {
+  document.querySelectorAll('tr.sum').forEach((sum) => { if (openRounds.has(sumKey(sum))) setOpen(sum, true); });
+  document.querySelectorAll('[data-sched][data-panel]').forEach((group) => {
+    const who = schedPin != null ? schedPin : group.dataset.me || '';
+    if (who) group.dataset.pin = who; else delete group.dataset.pin;
+    showPerson(group, who);
+  });
+}
+const chipOf = (el) => (el && el.closest ? el.closest('.ng-chip[data-p]') : null);
+document.addEventListener('mouseover', (e) => {
+  const chip = chipOf(e.target), group = groupOf(chip);
+  if (group && !group.dataset.pin) showPerson(group, chip.dataset.p);
+});
+document.addEventListener('mouseout', (e) => {
+  const chip = chipOf(e.target), group = groupOf(chip);
+  if (group && !group.dataset.pin && !chipOf(e.relatedTarget)) showPerson(group, null);
+});
+document.addEventListener('click', (e) => {
+  const chip = chipOf(e.target), group = groupOf(chip);
+  if (group) pin(group, group.dataset.pin === chip.dataset.p ? '' : chip.dataset.p);
+});
+document.addEventListener('change', (e) => {
+  const group = e.target.matches && e.target.matches('.sched-find') && groupOf(e.target);
+  if (group) pin(group, e.target.value);
+});
+initSchedules();

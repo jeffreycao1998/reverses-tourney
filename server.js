@@ -7,6 +7,7 @@ const views = require('./lib/views');
 const schedule = require('./lib/schedule');
 const standings = require('./lib/standings');
 const brackets = require('./lib/brackets');
+const rrplan = require('./lib/rrplan');
 const plan = require('./public/schedule');
 
 const PORT = Number(process.env.PORT) || 8899;
@@ -203,6 +204,13 @@ async function handle(req, res) {
   // ----- the tournament page: the same for everyone; the organizer also gets the controls.
   const tournamentPage = (t, extra = {}) => {
     const regs = store.registrationsFor(t);
+    // Brackets with no plan for their rounds (split before plans existed) or one that no longer fits (people changed):
+    // plan the rest now and keep it, so everyone sees the same bracket rounds and "Start round" plays them.
+    const rounds = t.rounds || [];
+    if (t.brackets && brackets.finalIndex(t) < 0 && rounds.length >= t.brackets.at && !brackets.plannedRounds(t, regs).length) {
+      const plan = brackets.planRounds(t, regs, rounds);
+      if (plan) store.updateTournament(t, { brackets: Object.assign({}, t.brackets, { plan }) });
+    }
     // Site-wide totals by email, same as the public leaderboard (this tournament counts even while it's a draft).
     const pool = store.publicTournaments().filter((x) => x.id !== t.id).concat([t]);
     const overallMap = standings.overall(pool.map((x) => ({ t: x, regs: x.id === t.id ? regs : store.registrationsFor(x) })));
@@ -366,7 +374,7 @@ async function handle(req, res) {
     else {
       const nums = raw.map((v) => (/^\d{1,3}$/.test(v) ? +v : NaN));
       if (nums.some((x) => !Number.isFinite(x) || x > 99)) {
-        return redirect(res, `/t/${t.slug}?notice=${encodeURIComponent(`Round ${idx + 1}, court ${court + 1}: enter both scores as whole numbers from 0 to 99.`)}#rounds`);
+        return redirect(res, `/t/${t.slug}?notice=${encodeURIComponent(`Round ${idx + 1}, court ${plan.courtName(court)}: enter both scores as whole numbers from 0 to 99.`)}#rounds`);
       }
       scores[court] = nums;
     }
@@ -374,6 +382,24 @@ async function handle(req, res) {
     rounds[idx] = Object.assign({}, round, { scores });
     store.updateTournament(t, { rounds });
     return redirect(res, `/t/${t.slug}#round-${idx + 1}`);
+  }
+  // The round robin schedule: build (or rebuild) every round robin round still to play, or clear it.
+  m = p.match(/^\/tournaments\/([a-f0-9]+)\/rrplan$/);
+  if (m && method === 'POST') {
+    const t = own(m[1]);
+    if (!t) return notFound(res, user);
+    const b = await readBody(req);
+    const back = (msg) => redirect(res, `/t/${t.slug}${msg ? '?notice=' + encodeURIComponent(msg) : ''}#schedule`);
+    if (b.action === 'clear') store.updateTournament(t, { rrPlan: null });
+    else if (b.action === 'build') {
+      const pairIds = store.registrationsFor(t).filter((r) => r.confirmed).map((r) => r.id);
+      if (t.brackets) return back('The round robin is over, so there is nothing left to schedule.');
+      if (pairIds.length < 2) return back('You need at least 2 guys and 2 girls confirmed to build the schedule.');
+      const built = rrplan.build(t, pairIds, t.rounds || []);
+      if (!built) return back('Every round robin round has been played.');
+      store.updateTournament(t, { rrPlan: built });
+    }
+    return back();
   }
   if (p === '/players' && method === 'GET') return redirect(res, '/leaderboard');
   m = p.match(/^\/tournaments\/([a-f0-9]+)\/brackets$/);
@@ -383,11 +409,14 @@ async function handle(req, res) {
     const b = await readBody(req);
     const back = (msg) => redirect(res, `/t/${t.slug}${msg ? '?notice=' + encodeURIComponent(msg) : ''}#brackets`);
     if (b.action === 'split' && !t.brackets) {
-      const out = brackets.makeBrackets(t, store.registrationsFor(t));
+      const regs = store.registrationsFor(t);
+      const out = brackets.makeBrackets(t, regs);
       if (out.error) return back(out.error);
+      // Every regular bracket round is built now: they depend only on who's in each bracket.
+      out.brackets.plan = brackets.planRounds(Object.assign({}, t, { brackets: out.brackets }), regs, t.rounds || []);
       store.updateTournament(t, { brackets: out.brackets });
     } else if (b.action === 'unsplit' && t.brackets) {
-      if ((t.rounds || []).length > t.brackets.at) return back('Bracket rounds have been played. Undo those rounds first, then undo the brackets.');
+      if ((t.rounds || []).length > t.brackets.at) return back('Bracket rounds have been played, so the brackets stay as they are.');
       store.updateTournament(t, { brackets: null });
     }
     return back();
@@ -402,11 +431,29 @@ async function handle(req, res) {
     const pairIds = regs.filter((r) => r.confirmed).map((r) => r.id);
     const b2 = t.brackets;
     const back = (msg) => redirect(res, `/t/${t.slug}${msg ? '?notice=' + encodeURIComponent(msg) : ''}#rounds`);
-    const make = (prev, br, opts) => (br && prev.length >= br.at
-      ? brackets.nextBracketRound(Object.assign({}, t, { brackets: br }), regs, prev, opts)
-      : schedule.nextRound(pairIds, t.courts, prev, t.partners === 'split'));
     const update = {};
+    // Round robin rounds come from the schedule when one has been built (rebuilt first if it went stale).
+    const make = (prev, br, opts) => {
+      if (br && prev.length >= br.at) {
+        const tb = Object.assign({}, t, { brackets: br });
+        if (opts.final) return brackets.nextBracketRound(tb, regs, prev, opts);
+        // Bracket rounds come from the plan made at the split (planned again if people changed).
+        const nx = brackets.nextPlanned(tb, regs, prev);
+        if (nx.plan) update.brackets = Object.assign({}, br, { plan: nx.plan });
+        return nx.round;
+      }
+      const planned = rrplan.next(t, pairIds, prev);
+      if (planned) {
+        if (planned.plan) update.rrPlan = planned.plan;
+        return planned.round;
+      }
+      return schedule.nextRound(pairIds, t.courts, prev, t.partners === 'split');
+    };
     if (b.action === 'next' && pairIds.length >= 2) {
+      // Every court of the round that's on needs its score before the next one starts (rounds can't be undone).
+      const last = rounds[rounds.length - 1];
+      const missing = last ? last.courts.filter((_, c) => !(last.scores || [])[c]).length : 0;
+      if (missing) return back(`Enter the score${missing > 1 ? 's' : ''} for round ${rounds.length} first: ${missing} court${missing > 1 ? 's' : ''} still need${missing > 1 ? '' : 's'} one.`);
       // The plan decides what comes next: the final when it's the last round, brackets once the round robin is over.
       const rp = plan.roundPlan(t);
       const final = rp.final && brackets.finalIndex(t) < 0 && rounds.length >= rp.total - 1;
@@ -414,18 +461,10 @@ async function handle(req, res) {
       if (!br && (final || (rp.split && rounds.length >= rp.rr))) {
         const out = brackets.makeBrackets(t, regs, { auto: true });
         if (out.error) return back(out.error);
+        out.brackets.plan = brackets.planRounds(Object.assign({}, t, { brackets: out.brackets }), regs, rounds);
         br = update.brackets = out.brackets;
       }
       rounds.push(make(rounds, br, { final }));
-    } else if (b.action === 'reshuffle' && rounds.length && pairIds.length >= 2) {
-      if (b2 && rounds.length - 1 < b2.at) return back('That was a round robin round. Undo the bracket rounds first to change it.');
-      const prev = rounds.pop();
-      rounds.push(Object.assign(make(rounds, b2, { final: !!prev.final }), { startedAt: prev.startedAt }));
-    } else if (b.action === 'undo') {
-      if (b2 && rounds.length - 1 < b2.at) return back('That was a round robin round. Undo the brackets first.');
-      rounds.pop();
-      // Brackets made automatically with that round go too; the next round makes them again from the standings.
-      if (b2 && b2.auto && rounds.length <= b2.at) update.brackets = null;
     }
     store.updateTournament(t, Object.assign({ rounds }, update));
     return redirect(res, `/t/${t.slug}#rounds`);

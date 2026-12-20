@@ -118,7 +118,10 @@
   // "14 + 16 players" (each bracket counts guys and girls).
   const countsText = (t, mode) => bracketCounts(t.maxPairs, t.courts, patternOf(t), mode).map((k) => k * 2).join(' + ') + ' players';
   const patternText = (p) => p.join(' + ');
-  const courtRange = (from, k) => (k === 1 ? 'court ' + from : 'courts ' + from + '–' + (from + k - 1));
+  // Courts are lettered A, B, C... (index 0 = A); their two teams are A1 and A2 (lib/schedule.js teamName).
+  const courtName = (i) => String.fromCharCode(65 + i);
+  // from: 1-based court number. "court A", "courts B–C".
+  const courtRange = (from, k) => (k === 1 ? 'court ' + courtName(from - 1) : 'courts ' + courtName(from - 1) + '–' + courtName(from + k - 2));
   const tierLabel = (i, k) => (i === 0 ? 'Upper' : i === k - 1 ? 'Lower' : k === 3 ? 'Middle' : 'Bracket ' + (i + 1));
   // "Upper on court 1 (top 6 guys and 6 girls), Lower on courts 2–3 (everyone else)"; with even sizes,
   // "Upper on court 1 (the top third), Lower on courts 2–3 (the rest), everyone taking turns sitting out".
@@ -187,7 +190,7 @@
     const range = (a, b) => (a === b ? 'Round ' + a : 'Rounds ' + a + '–' + b);
     const parts = [range(1, rp.rr) + ': round robin, everyone mixed.'];
     if (rp.split) parts.push(range(rp.rr + 1, rp.rr + rp.bracket) + ': brackets. The standings split everyone into ' + bracketsText(t) + '. Teams are reshuffled within each bracket.');
-    if (rp.final) parts.push('Round ' + rp.total + ': the final. ' + (rp.split ? '' : 'The standings split everyone into ' + bracketsText(t) + '. ') + 'Each court plays one game, ranked within its bracket (best on the first court) on teams balanced by rank (1st, 4th, 5th vs 2nd, 3rd, 6th). If a bracket has more people than its courts hold, its lowest-ranked sit out. The winning team on court 1 takes the prize.');
+    if (rp.final) parts.push('Round ' + rp.total + ': the final. ' + (rp.split ? '' : 'The standings split everyone into ' + bracketsText(t) + '. ') + 'Each court plays one game, ranked within its bracket (best on the first court) on teams balanced by rank (1st, 4th, 5th vs 2nd, 3rd, 6th). If a bracket has more people than its courts hold, its lowest-ranked sit out. The winning team on court A takes the prize.');
     else if (rp.split) parts.push('The prize goes to the top 3 ' + (t.partners === 'split' ? 'guys and top 3 girls' : 'pairs') + ' in the Upper bracket by point differential, ties broken by round robin rank.');
     else parts.push('The round robin standings decide the prize.');
     return parts.join(' ');
@@ -237,7 +240,7 @@
     return best;
   }
 
-  const api = { bracketLayout, bracketCounts, countsText, SIZES, sizesOf, slots, courtPatterns, patternOf, patternText, bracketsText, tierLabel, courtRange, roundsLine, phaseText, HOURS, formatsFor, closestFormat, SPLITS, splitOf, hasFinal, playoffLine, mathLines, fmtTime, plan, roundPlan, roundsFor, evenCounts, gamesSplit, minPerRound, POINTS_TO, ROUND_MIN, START_BUFFER, GRACE };
+  const api = { courtName, bracketLayout, bracketCounts, countsText, SIZES, sizesOf, slots, courtPatterns, patternOf, patternText, bracketsText, tierLabel, courtRange, roundsLine, phaseText, HOURS, formatsFor, closestFormat, SPLITS, splitOf, hasFinal, playoffLine, mathLines, fmtTime, plan, roundPlan, roundsFor, evenCounts, gamesSplit, minPerRound, POINTS_TO, ROUND_MIN, START_BUFFER, GRACE };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Schedule = api;
 })(this);
